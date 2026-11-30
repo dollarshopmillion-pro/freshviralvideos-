@@ -17,3 +17,10 @@
   outline: 2px solid #e11;
   outline-offset: 2px;
 }
+.thumbnail {
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #181818;
+}

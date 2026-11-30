@@ -98,9 +98,3 @@ export default function HomePage() {
     </main>
   );
 }
-.intro {
-  color: #aaa;
-  font-size: 14px;
-  text-align: center;
-  margin: 12px 0;
-}

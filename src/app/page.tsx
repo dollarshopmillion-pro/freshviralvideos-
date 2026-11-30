@@ -80,10 +80,34 @@ export default function HomePage() {
         <div className="videoGrid">
           {filteredVideos.map((video, i) => (
             <article className="videoCard" key={video.id}>
-              <div className={`thumbnail thumb${i + 1}`}><span className="demoTag">{video.label}</span><span className="playIcon">▶</span><span className="duration">{video.duration}</span></div>
+        
+              {video.embedUrl ? (
+  <div style={{ position: "relative", paddingTop: "56.25%" }}>
+    <iframe
+      src={video.embedUrl}
+      title={video.title}
+      loading="lazy"
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        border: 0,
+      }}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+    />
+  </div>
+) : (
+  <div className={`thumbnail thumb${i + 1}`}>
+    <span className="demoTag">{video.label}</span>
+    <span className="playIcon">▶</span>
+    <span className="duration">{video.duration}</span>
+  </div>
+)}
               <div className="cardMeta"><span>{video.category}</span><span>UI SAMPLE</span></div>
               <h3>{video.title}</h3><p>{video.description}</p>
-              <button className="disabledButton" disabled>Playback unavailable in demo</button>
             </article>
           ))}
         </div>

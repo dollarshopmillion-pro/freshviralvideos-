@@ -7,13 +7,20 @@ const categories = ["All", "Featured", "Studio", "New", "Popular", "Documentary"
 
 export default function HomePage() {
     const [activeCategory, setActiveCategory] = useState("All");
+    const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredVideos =
-    activeCategory === "All"
-      ? videos
-      : videos.filter(
-          (video) => video.category === activeCategory
-        );
+  const filteredVideos = videos.filter((video) => {
+  const matchesCategory =
+    activeCategory === "All" || video.category === activeCategory;
+
+  const search = searchTerm.toLowerCase().trim();
+
+  const matchesSearch =
+    video.title.toLowerCase().includes(search) ||
+    video.description.toLowerCase().includes(search);
+
+  return matchesCategory && matchesSearch;
+});
   return (
     <main>
       <AgeNotice />
@@ -45,7 +52,15 @@ export default function HomePage() {
 
       <section className="catalogue" id="browse">
         <div className="sectionHeading"><div><p className="eyebrow">THE CATALOGUE</p><h2>Browse collections</h2></div><span className="muted">All items are fictional</span></div>
-        <div className="chips">
+        <input
+  type="search"
+  className="searchInput"
+  placeholder="Search demo videos..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  aria-label="Search demo videos"
+/>
+          <div className="chips">
   {categories.map((category) => (
     <button
       type="button"

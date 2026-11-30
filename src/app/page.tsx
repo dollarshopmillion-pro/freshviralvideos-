@@ -60,6 +60,7 @@ export default function HomePage() {
   onChange={(e) => setSearchTerm(e.target.value)}
   aria-label="Search demo videos"
 />
+          <p className="intro">Welcome, explore our free collection.</p>
           <div className="chips">
   {categories.map((category) => (
     <button
@@ -96,4 +97,10 @@ export default function HomePage() {
       <footer><a className="brand footerBrand" href="#"><span className="brandIcon">X</span><span>XXX<span className="red">VIRAL</span><small>VIDEOS 2027 · UI DEMO</small></span></a><p>© 2027 UI prototype. Fictional sample catalogue.</p><div><a href="#about">Compliance notes</a><a href="#browse">Catalogue</a></div></footer>
     </main>
   );
+}
+.intro {
+  color: #aaa;
+  font-size: 14px;
+  text-align: center;
+  margin: 12px 0;
 }

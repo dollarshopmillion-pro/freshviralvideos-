@@ -17,3 +17,4 @@
   outline: 2px solid #e11;
   outline-offset: 2px;
 }
+.thumbnail { width: 100%; height: auto; }

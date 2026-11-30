@@ -1,9 +1,19 @@
+"use client";
+import { useState } from "react";
 import AgeNotice from "@/components/AgeNotice";
 import { videos } from "@/data/videos";
 
 const categories = ["All", "Featured", "Studio", "New", "Popular", "Documentary", "Creators"];
 
 export default function HomePage() {
+    const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredVideos =
+    activeCategory === "All"
+      ? videos
+      : videos.filter(
+          (video) => video.category === activeCategory
+        );
   return (
     <main>
       <AgeNotice />
@@ -35,9 +45,24 @@ export default function HomePage() {
 
       <section className="catalogue" id="browse">
         <div className="sectionHeading"><div><p className="eyebrow">THE CATALOGUE</p><h2>Browse collections</h2></div><span className="muted">All items are fictional</span></div>
-        <div className="chips">{categories.map((category, i) => <span className={i === 0 ? "chip active" : "chip"} key={category}>{category}</span>)}</div>
+        <div className="chips">
+  {categories.map((category) => (
+    <button
+      type="button"
+      className={
+        activeCategory === category
+          ? "chip active"
+          : "chip"
+      }
+      key={category}
+      onClick={() => setActiveCategory(category)}
+    >
+      {category}
+    </button>
+  ))}
+</div>
         <div className="videoGrid">
-          {videos.map((video, i) => (
+          {filteredVideos.map((video, i) => (
             <article className="videoCard" key={video.id}>
               <div className={`thumbnail thumb${i + 1}`}><span className="demoTag">{video.label}</span><span className="playIcon">▶</span><span className="duration">{video.duration}</span></div>
               <div className="cardMeta"><span>{video.category}</span><span>UI SAMPLE</span></div>

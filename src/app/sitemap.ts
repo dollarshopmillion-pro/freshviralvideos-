@@ -15,8 +15,8 @@ type BunnyResponse = {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const libraryId = process.env.BUNNY_STREAM_LIBRARY_ID;
-  const apiKey = process.env.BUNNY_STREAM_API_KEY;
+  const libraryId = process.env.BUNNY_STREAM_LIBRARY_ID?.trim();
+  const apiKey = process.env.BUNNY_STREAM_API_KEY?.trim();
 
   if (!libraryId || !apiKey) {
     console.error("Bunny Stream environment variables are missing.");
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             AccessKey: apiKey,
             Accept: "application/json",
           },
-          next: { revalidate: 3600 },
+          cache: "no-store",
         }
       );
 

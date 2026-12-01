@@ -1,8 +1,8 @@
-
 import type { MetadataRoute } from "next";
 
 const SITE_URL = "https://freshviralvideos.in";
 
+export const dynamic = "force-dynamic";
 type BunnyVideo = {
   guid: string;
   title?: string;

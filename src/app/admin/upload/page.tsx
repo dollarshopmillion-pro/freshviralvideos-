@@ -155,7 +155,6 @@ export default function AdminUploadPage() {
     "Mature 40+",
     "Missionary",
     "Mixed",
-    "Old and Young",
     "POV",
     "Pregnant",
     "Other",

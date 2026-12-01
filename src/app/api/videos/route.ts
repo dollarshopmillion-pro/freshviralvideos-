@@ -1,8 +1,16 @@
-import { NextResponse } from "next/server";
+export async function GET() {
 
 export const runtime = "nodejs";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const ageVerified = request.cookies.get("age_verified")?.value === "1";
+
+  if (!ageVerified) {
+    return NextResponse.json(
+      { error: "Age confirmation required" },
+      { status: 403 }
+    );
+  }
   const libraryId = process.env.BUNNY_STREAM_LIBRARY_ID;
   const apiKey = process.env.BUNNY_STREAM_API_KEY;
 

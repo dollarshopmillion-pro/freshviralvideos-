@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AgeNotice from "@/components/AgeNotice";
-
+import Link from "next/link";
 type VideoItem = {
   id: string;
   title: string;
@@ -279,22 +279,63 @@ export default function HomePage() {
                   background: "#111",
                 }}
               >
-                <iframe
-                  src={video.embedUrl}
-                  title={video.title}
-                  loading="lazy"
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%",
-                    border: 0,
-                  }}
-                  allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
-              </div>
+                <Link
+  href={`/watch/${encodeURIComponent(video.id)}`}
+  aria-label={`Watch ${video.title}`}
+  style={{
+    display: "block",
+    position: "relative",
+    paddingTop: "56.25%",
+    overflow: "hidden",
+    borderRadius: "12px",
+    background: "#111",
+    textDecoration: "none",
+  }}
+>
+  {video.thumbnail ? (
+    <img
+      src={video.thumbnail}
+      alt={video.title}
+      loading="lazy"
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+      }}
+    />
+  ) : (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: "white",
+        fontSize: "42px",
+      }}
+    >
+      ▶
+    </div>
+  )}
+
+  <span
+    style={{
+      position: "absolute",
+      inset: 0,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      color: "white",
+      fontSize: "42px",
+      textShadow: "0 2px 12px #000",
+    }}
+  >
+    ▶
+  </span>
+</Link>
 
               <div className="cardMeta">
                 <span>{video.category}</span>

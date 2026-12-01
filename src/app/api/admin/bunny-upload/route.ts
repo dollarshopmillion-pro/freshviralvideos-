@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let body: { title?: string };
+  let body: { title?: string; category?: string };
 
   try {
     body = await request.json();
@@ -67,7 +67,9 @@ export async function POST(request: NextRequest) {
           Accept: "application/json",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ title }),
+        body: JSON.stringify({
+  title: `[${body.category || "Other"}] ${title}`,
+}),
       }
     );
 

@@ -1,3 +1,4 @@
+ "use client";
 <div className="videoGrid">
   {filteredVideos.map((video) => (
     <article className="videoCard" key={video.id}>
@@ -70,4 +71,4 @@
       <p>{video.description}</p>
     </article>
   ))}
-</div>
+</div>); }.

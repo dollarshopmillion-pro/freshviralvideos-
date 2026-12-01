@@ -76,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
 
     const publishedVideos = videos.filter(
-      (video) => video.guid && video.status === 3
+      (video) => video.guid && (video.status === 3|| video.status === 4)
     );
 
     console.info("Bunny sitemap video diagnostics:", {

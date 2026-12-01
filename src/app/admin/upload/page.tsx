@@ -12,9 +12,9 @@ export default function AdminUploadPage() {
   const [progress, setProgress] = useState(0);
   const [busy, setBusy] = useState(false);
 
-  async function startUpload() {
+    async function startUpload() {
     if (!token.trim() || !title.trim() || !file) {
-      setStatus("Enter admin token, video title, and select a video.");
+      setStatus("Enter admin token, title, and select a video.");
       return;
     }
 
@@ -29,22 +29,13 @@ export default function AdminUploadPage() {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
-      
-      const data = await response.json();
-      const response = await fetch("/api/admin/bunny-upload", {
-  method: "POST",
-  headers: {
-    Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-    title: title.trim(),
-    category,
-  }),
-});
+        body: JSON.stringify({
+          title: title.trim(),
+          category,
+        }),
+      });
 
-const data = await response.json();
-  
+      const data = await response.json();
 
       if (!response.ok) {
         throw new Error(data.error || "Could not prepare upload.");
@@ -63,10 +54,12 @@ const data = await response.json();
           filetype: file.type || "application/octet-stream",
         },
         retryDelays: [0, 1000, 3000, 5000],
+
         onError(error) {
           setStatus(`Upload failed: ${error.message}`);
           setBusy(false);
         },
+
         onProgress(bytesUploaded, bytesTotal) {
           const percent = Math.floor(
             (bytesUploaded / bytesTotal) * 100
@@ -74,6 +67,7 @@ const data = await response.json();
           setProgress(percent);
           setStatus(`Uploading: ${percent}%`);
         },
+
         onSuccess() {
           setProgress(100);
           setStatus(`Upload complete. Video ID: ${data.videoId}`);
@@ -88,8 +82,7 @@ const data = await response.json();
       );
       setBusy(false);
     }
-  }
-
+    }
   return (
     <main style={{ maxWidth: 600, margin: "40px auto", padding: 20 }}>
       <h1>Private Video Upload</h1>

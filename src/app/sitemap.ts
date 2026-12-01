@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 const SITE_URL = "https://freshviralvideos.in";
 
 export const dynamic = "force-dynamic";
+
 type BunnyVideo = {
   guid: string;
   title?: string;
@@ -19,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const apiKey = process.env.BUNNY_STREAM_API_KEY?.trim();
 
   if (!libraryId || !apiKey) {
-    console.error("Bunny Stream environment variables are missing.");
+    console.error("Bunny sitemap: required environment variables are missing.");
     return [];
   }
 
@@ -41,6 +42,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       );
 
       if (!response.ok) {
+        const errorBody = (await response.text()).slice(0, 500);
+
+        console.error("Bunny sitemap API rejected request:", {
+          status: response.status,
+          body: errorBody,
+          page,
+          libraryId,
+        });
+
         throw new Error(`Bunny API error: ${response.status}`);
       }
 
@@ -56,13 +66,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       page++;
     }
 
-    return videos
-      .filter((video) => video.guid && video.status === 3)
-      .map((video) => ({
-        url: `${SITE_URL}/watch/${video.guid}`,
-        lastModified: video.dateUploaded
-          ? new Date(video.dateUploaded)
-          : new Date(),
+    const statusCounts = videos.reduce<Record<string, number>>(
+      (counts, video) => {
+        const status = String(video.status ?? "missing");
+        counts[status] = (counts[status] ?? 0) + 1;
+        return counts;
+      },
+      {}
+    );
+
+    const publishedVideos = videos.filter(
+      (video) => video.guid && video.status === 3
+    );
+
+    console.info("Bunny sitemap video diagnostics:", {
+      totalVideos: videos.length,
+      statusCounts,
+      sitemapVideos: publishedVideos.length,
+    });
+
+    return publishedVideos.map((video) => ({
+      url: `${SITE_URL}/watch/${video.guid}`,
+      lastModified: video.dateUploaded
+        ? new Date(video.dateUploaded)
+        : new Date(),
     }));
   } catch (error) {
     console.error("Sitemap generation failed:", error);

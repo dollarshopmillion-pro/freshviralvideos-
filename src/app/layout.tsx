@@ -10,8 +10,7 @@ export const metadata: Metadata = {
    "9479cd4381b0029ac40cad557f36c337",
   },
 },
-    },
-  },
+  
   robots: {
     index: false,
     follow: false,

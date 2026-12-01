@@ -29,12 +29,19 @@ export default function AdminUploadPage() {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-  title: title.trim(),
-  category,
-}),
-
+      
       const data = await response.json();
+      const response = await fetch("/api/admin/bunny-upload", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    title: title.trim(),
+    category,
+  }),
+});
 
       if (!response.ok) {
         throw new Error(data.error || "Could not prepare upload.");

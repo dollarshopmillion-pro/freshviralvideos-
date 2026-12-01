@@ -101,7 +101,7 @@ export default function HomePage() {
           embedUrl: video.embedUrl,
           thumbnail: video.thumbnail || null,
           status: Number(video.status),
-          category: "New",
+          category: video.category || "New",
           label: "NEW",
           description: "Video hosted on Bunny Stream.",
         }));

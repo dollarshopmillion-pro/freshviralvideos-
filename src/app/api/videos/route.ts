@@ -37,7 +37,8 @@ export async function GET() {
 
     const videos = items.map((video: any) => ({
       id: video.guid,
-      title: video.title,
+      title: video.title.replace(/^\[[^\]]+\]\s*/, ""),
+category: video.title.match(/^\[([^\]]+)\]/)?.[1] || "New",
       duration: video.length
         ? `${Math.floor(video.length / 60)}:${String(
             Math.floor(video.length % 60)

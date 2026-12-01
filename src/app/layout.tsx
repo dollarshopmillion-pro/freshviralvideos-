@@ -19,10 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta
-          name="6a9788e-site-verification"
-          content="9479cd4381b0029ac40cad557f36c337"
-        />
+        <meta name="6a97888e-site-verification" content="9479cd4381b0029ac40cad557f36c337">
       </head>
       <body>{children}</body>
     </html>

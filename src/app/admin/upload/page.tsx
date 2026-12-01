@@ -43,6 +43,9 @@ export default function AdminUploadPage() {
   }),
 });
 
+const data = await response.json();
+  
+
       if (!response.ok) {
         throw new Error(data.error || "Could not prepare upload.");
       }

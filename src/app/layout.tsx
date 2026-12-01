@@ -5,8 +5,10 @@ export const metadata: Metadata = {
   title: "xxxviralvideos2027 | Streaming UI Prototype",
   description: "A streaming website.",
   verification: {
-    other: {
-      "6a9788e-site-verification": "9479cd4381b0029ac40cad557f36c337",
+  other: {
+    "6a97888e-site-verification": "9479cd4381b0029ac40cad557f36c337",
+  },
+},
     },
   },
   robots: {

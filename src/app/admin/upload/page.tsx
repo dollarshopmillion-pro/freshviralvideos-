@@ -6,6 +6,7 @@ import { Upload } from "tus-js-client";
 export default function AdminUploadPage() {
   const [token, setToken] = useState("");
   const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("Amateur"); 
   const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState("");
   const [progress, setProgress] = useState(0);
@@ -28,8 +29,10 @@ export default function AdminUploadPage() {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ title: title.trim() }),
-      });
+        body: JSON.stringify({
+  title: title.trim(),
+  category,
+}),
 
       const data = await response.json();
 
@@ -96,8 +99,77 @@ export default function AdminUploadPage() {
         onChange={(e) => setTitle(e.target.value)}
         style={{ display: "block", width: "100%", margin: "8px 0 20px" }}
       />
-
-      <label>Select video</label>
+     <label>Category</label>
+<select
+  value={category}
+  onChange={(e) => setCategory(e.target.value)}
+  style={{
+    display: "block",
+    width: "100%",
+    margin: "8px 0 20px",
+    padding: "10px",
+  }}
+>
+  {[
+    "Amateur",
+    "Anal",
+    "Arab",
+    "Asian",
+    "BBW",
+    "BDSM",
+    "Big Ass",
+    "Big Cock",
+    "Big Tits",
+    "Bisexual",
+    "Black and White",
+    "Blowjob",
+    "Cartoons",
+    "Casting",
+    "Celebrity",
+    "Creampie",
+    "Cuckold",
+    "Cumshot",
+    "Cunnilingus",
+    "DP",
+    "Ebony",
+    "Fake Taxi",
+    "Fetish",
+    "Fisting",
+    "Funny Sex",
+    "Gangbang",
+    "Gay",
+    "Girl Masturbating",
+    "Granny",
+    "Group Sex",
+    "Hairy",
+    "Handjob",
+    "Hardcore",
+    "Hentai",
+    "Interracial",
+    "Latina",
+    "Lesbian",
+    "MILF",
+    "Mature 40+",
+    "Missionary",
+    "Mixed",
+    "Old and Young",
+    "POV",
+    "Pregnant",
+    "Other",
+    "Russian",
+    "Transgender",
+    "Small Tits",
+    "Swingers",
+    "Threesome",
+    "Toys",
+    "Vintage",
+    "Webcam",
+  ].map((item) => (
+    <option key={item} value={item}>
+      {item}
+    </option>
+  ))}
+</select> 
       <input
         type="file"
         accept="video/*"
